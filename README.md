@@ -1,49 +1,80 @@
 # Kuper Price Calculator
 
-A Chrome extension that enhances the shopping experience on kuper.ru by displaying price per kilogram/liter information for products.
+A Chromium extension that enhances shopping on kuper.ru by displaying price per kilogram/liter for products.
 
-# Installation
-1. Clone this repository
-2. Open Chrome and navigate to chrome://extensions/
-3. Enable "Developer mode" in the top right corner
-4. Click "Load unpacked" and select the repository directory
-
-# Usage
-1. Install the extension
-2. Visit any product page on kuper.ru
-3. The extension will automatically display price per unit information
-
-# Features
+## Features
 - Automatically calculates and displays price per kilogram/liter
-- Works on all product pages of kuper.ru
+- Works on kuper.ru product listings and cards
 
-# Contributing
-Contributions are welcome! Please open an issue or pull request on GitHub.
+## Development install (unpacked)
+1. Clone this repository.
+2. Open a Chromium browser and go to the extensions page:
+   - Chrome: `chrome://extensions/`
+   - Edge: `edge://extensions/`
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select this repository folder.
 
-# License
+## Build a packed extension (ZIP)
+This repo now includes a packaging script:
+
+```bash
+bash scripts/pack-extension.sh
+```
+
+It creates a distributable ZIP in `dist/`, for example:
+
+`dist/kuper-price-calculator-1.0-edge.zip`
+
+You can also choose a custom output directory:
+
+```bash
+bash scripts/pack-extension.sh /path/to/output
+```
+
+## Microsoft Edge notes (desktop + Android)
+- **Edge Desktop**: use unpacked mode (`edge://extensions`) for local testing, or upload the ZIP to your extension publishing flow.
+- **Edge Android**: local sideloading of arbitrary unpacked/ZIP extensions is generally not available in stable builds. If you target Android Edge, distribution typically requires Edge's supported extension channels (for example, approved/published add-ons).
+
+## Contributing
+Contributions are welcome. Open an issue or a pull request.
+
+## License
 MIT
+
+---
 
 # Калькулятор цен Kuper
 
-Расширение для Chrome, которое улучшает опыт покупок на kuper.ru, отображая информацию о цене за килограмм/литр для товаров.
+Расширение для Chromium-браузеров, которое показывает цену за килограмм/литр на kuper.ru.
 
-# Установка
-1. Клонируйте этот репозиторий
-2. Откройте Chrome и перейдите на chrome://extensions/
-3. Включите "Режим разработчика" в правом верхнем углу
-4. Нажмите "Загрузить распакованное расширение" и выберите директорию репозитория
+## Возможности
+- Автоматически считает и показывает цену за кг/л
+- Работает на карточках товаров kuper.ru
 
-# Использование
-1. Установите расширение
-2. Посетите любую страницу товара на kuper.ru
-3. Расширение автоматически отобразит информацию о цене за единицу измерения
+## Установка для разработки (распакованное расширение)
+1. Клонируйте репозиторий.
+2. Откройте страницу расширений:
+   - Chrome: `chrome://extensions/`
+   - Edge: `edge://extensions/`
+3. Включите **Режим разработчика**.
+4. Нажмите **Загрузить распакованное** и выберите папку репозитория.
 
-# Особенности
-- Автоматически рассчитывает и отображает цену за килограмм/литр
-- Работает на всех страницах товаров kuper.ru
+## Сборка упакованного расширения (ZIP)
 
-# Вклад в проект
-Мы приветствуем вклад в проект! Пожалуйста, создайте issue или pull request на GitHub.
+```bash
+bash scripts/pack-extension.sh
+```
 
-# Лицензия
-MIT
+Архив появится в `dist/`, например:
+
+`dist/kuper-price-calculator-1.0-edge.zip`
+
+Можно указать свою папку вывода:
+
+```bash
+bash scripts/pack-extension.sh /path/to/output
+```
+
+## Edge (desktop + Android)
+- **Edge на ПК**: для локальной проверки используйте `edge://extensions` и загрузку распакованного расширения; ZIP можно использовать для публикации.
+- **Edge на Android**: в стабильных версиях обычно нельзя локально установить произвольное ZIP/распакованное расширение. Для Android Edge обычно нужен поддерживаемый канал распространения (например, опубликованный add-on).
